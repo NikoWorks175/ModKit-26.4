@@ -1,0 +1,18 @@
+{
+    "schemaVersion": 1,
+    "id": "modkit",
+    "version": "${version}",
+    "name": "ModKit",
+    "description": "A simplified development API for Fabric.",
+    "environment": "*",
+    "entrypoints": {
+        "main": [
+            "dev.modkit.ModKit"
+        ]
+    },
+    "depends": {
+        "fabricloader": ">=0.20.1",
+        "minecraft": ">=26.4-rc.2",
+        "java": ">=25"
+    }
+}
