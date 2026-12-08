@@ -46,3 +46,30 @@ java {
     sourceCompatibility = JavaVersion.VERSION_25
     targetCompatibility = JavaVersion.VERSION_25
 }
+
+apply plugin: 'maven-publish'
+
+publishing {
+    publications {
+        modkit(MavenPublication) {
+            groupId = project.group.toString()
+            artifactId = project.archives_base_name
+            version = project.version.toString()
+
+            artifact remapJar
+            artifact sourcesJar
+        }
+    }
+
+    repositories {
+        maven {
+            name = 'GitHubPackages'
+            url = uri("https://maven.pkg.github.com/${project.github_repository}")
+
+            credentials {
+                username = System.getenv('GITHUB_ACTOR') ?: System.getenv('GITHUB_USERNAME')
+                password = System.getenv('GITHUB_TOKEN') ?: System.getenv('GH_TOKEN')
+            }
+        }
+    }
+}
